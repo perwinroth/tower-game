@@ -54,7 +54,7 @@ export function screenShake(scene, intensity = 0.006, ms = 200) {
 
 export function damagePopup(scene, x, y, amount, color = '#ffffff') {
   const t = scene.add.text(x, y, String(amount), {
-    fontFamily: 'VT323, monospace', fontSize: '19px', color, stroke: '#000000', strokeThickness: 3,
+    fontFamily: 'VT323, monospace', resolution: 2, fontSize: '19px', color, stroke: '#000000', strokeThickness: 3,
   }).setOrigin(0.5).setDepth(1000);
   scene.tweens.add({
     targets: t,
@@ -68,7 +68,7 @@ export function damagePopup(scene, x, y, amount, color = '#ffffff') {
 
 export function statusPopup(scene, x, y, label, color = '#ffaa44') {
   const t = scene.add.text(x, y, label, {
-    fontFamily: 'VT323, monospace', fontSize: '13px', color, stroke: '#000000', strokeThickness: 2,
+    fontFamily: 'VT323, monospace', resolution: 2, fontSize: '13px', color, stroke: '#000000', strokeThickness: 2,
   }).setOrigin(0.5).setDepth(1000);
   scene.tweens.add({
     targets: t, y: y - 18, alpha: 0, duration: 800, ease: 'Quad.easeOut',

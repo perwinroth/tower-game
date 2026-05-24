@@ -84,11 +84,11 @@ export class BattleScene extends Phaser.Scene {
 
     // Names (row 1)
     this.add.text(14, 6, 'KNIGHT', {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     });
     this.add.text(W - 14, 6, this.enemy.data.name.toUpperCase(), {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(1, 0);
 
@@ -96,25 +96,25 @@ export class BattleScene extends Phaser.Scene {
     this.knightHpBar = this.add.graphics();
     this.enemyHpBar = this.add.graphics();
     this.knightHpText = this.add.text(14, 44, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 2,
     });
     this.enemyHpText = this.add.text(W - 14, 44, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(1, 0);
 
     // Stance / status (row 4) — sits comfortably above divider
     this.stanceText = this.add.text(14, 60, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     });
     this.knightStatusText = this.add.text(120, 60, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     });
     this.enemyStatusText = this.add.text(W - 14, 60, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(1, 0);
 
@@ -123,7 +123,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(W / 2, logY + logH / 2, W - 16, logH, 0x141014, 0.92)
       .setStrokeStyle(2, this.zone.palette.accent, 0.6);
     this.logText = this.add.text(20, logY + 6, '', {
-      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: '#ffffff',
       wordWrap: { width: W - 48 }, lineSpacing: 3,
     });
 
@@ -134,7 +134,7 @@ export class BattleScene extends Phaser.Scene {
     this.statusBarBg = this.add.rectangle(W / 2, sbY + sbH / 2, W - 16, sbH, 0x141014, 0.92)
       .setStrokeStyle(2, 0x55ff88);
     this.statusBarText = this.add.text(W / 2, sbY + sbH / 2, '', {
-      fontFamily: 'VT323, monospace', fontSize: '18px', color: '#cccccc', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '18px', color: '#cccccc', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5);
     this.statusBarText.setText('— preparing —');
@@ -154,19 +154,19 @@ export class BattleScene extends Phaser.Scene {
       // Key badge — dark square top-left corner, holds the 1/2/3/4 hint
       this.add.rectangle(x + 12, slotsY + 11, 18, 16, 0x0a0810).setStrokeStyle(1, 0x55443a);
       const key = this.add.text(x + 12, slotsY + 11, String(i + 1), {
-        fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffd66a', fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '16px', color: '#ffd66a', fontStyle: 'bold',
       }).setOrigin(0.5);
       // Name starts BELOW the badge so they can't visually overlap
       const name = this.add.text(x + slotW / 2, slotsY + 24, '', {
-        fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffffff',
         align: 'center', wordWrap: { width: slotW - 12 }, fontStyle: 'bold',
       }).setOrigin(0.5, 0);
-      const desc = this.add.text(x + slotW / 2, slotsY + 46, '', {
-        fontFamily: 'VT323, monospace', fontSize: '14px', color: '#cccccc',
-        align: 'center', wordWrap: { width: slotW - 12 }, lineSpacing: 2,
+      const desc = this.add.text(x + slotW / 2, slotsY + 50, '', {
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '13px', color: '#cccccc',
+        align: 'center', wordWrap: { width: slotW - 8 }, lineSpacing: 1,
       }).setOrigin(0.5, 0);
       const uses = this.add.text(x + slotW / 2, slotsY + slotH - 14, '', {
-        fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffd66a',
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '16px', color: '#ffd66a',
         align: 'center', fontStyle: 'bold',
       }).setOrigin(0.5, 0);
       bg.setInteractive({ useHandCursor: true });
@@ -191,11 +191,11 @@ export class BattleScene extends Phaser.Scene {
     ui.push(overlay);
 
     const title = this.add.text(W / 2, 16, 'CHOOSE YOUR STANCE', {
-      fontFamily: 'VT323, monospace', fontSize: '18px', color: '#ffffff', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '18px', color: '#ffffff', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(3001);
     const enemyInfo = this.add.text(W / 2, 40, `Facing: ${this.enemy.data.name}  (HP ${this.enemy.maxHp})`, {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(3001);
     ui.push(title, enemyInfo);
@@ -221,11 +221,11 @@ export class BattleScene extends Phaser.Scene {
       const bg = this.add.rectangle(x + cardW / 2, y + cardH / 2, cardW, cardH, 0x141014)
         .setStrokeStyle(3, s.color).setDepth(3001);
       const name = this.add.text(x + cardW / 2, y + 6, s.name, {
-        fontFamily: 'VT323, monospace', fontSize: '15px', color: this.toHex(s.color), fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: this.toHex(s.color), fontStyle: 'bold',
         stroke: '#000000', strokeThickness: 3,
       }).setOrigin(0.5, 0).setDepth(3002);
       const desc = this.add.text(x + cardW / 2, y + 30, s.desc, {
-        fontFamily: 'VT323, monospace', fontSize: '14px', color: '#dddddd',
+        fontFamily: 'VT323, monospace', resolution: 2, fontSize: '14px', color: '#dddddd',
         align: 'center', wordWrap: { width: cardW - 16 }, lineSpacing: 2,
       }).setOrigin(0.5, 0).setDepth(3002);
       bg.setInteractive({ useHandCursor: true });
@@ -241,7 +241,7 @@ export class BattleScene extends Phaser.Scene {
     });
 
     const footer = this.add.text(W / 2, H - 18, 'click a stance — it locks for this fight', {
-      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#aaaaaa',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: '#aaaaaa',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(3001);
     ui.push(footer);
@@ -394,7 +394,7 @@ export class BattleScene extends Phaser.Scene {
 
     // 3. Room name + zone tag slide in from the right
     const roomText = this.add.text(W * 2, H / 2 + 6, room, {
-      fontFamily: 'VT323, monospace', fontSize: '19px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '19px', color: '#dddddd',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(2002);
     allObjects.push(roomText);
@@ -402,7 +402,7 @@ export class BattleScene extends Phaser.Scene {
       targets: roomText, x: W / 2, duration: 220, delay: 280, ease: 'Cubic.easeOut',
     });
     const zoneTag = this.add.text(W * 2, H / 2 + 24, zoneName.toUpperCase(), {
-      fontFamily: 'VT323, monospace', fontSize: '15px', color: this.toHex(accent),
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '15px', color: this.toHex(accent),
       stroke: '#000000', strokeThickness: 2, fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(2002);
     allObjects.push(zoneTag);
@@ -502,8 +502,8 @@ export class BattleScene extends Phaser.Scene {
 
   appendLog(text) {
     this.log.push(text);
-    // Cap at 3 visible lines so multi-line wraps never overflow the box
-    while (this.log.length > 3) this.log.shift();
+    // 2 lines max so even a wrapped 'Your turn.' line can't escape the box
+    while (this.log.length > 2) this.log.shift();
     this.logText.setText(this.log.join('\n'));
   }
 
@@ -785,7 +785,7 @@ export class BattleScene extends Phaser.Scene {
       stroke: '#000000', strokeThickness: 4,
     }).setOrigin(0.5).setDepth(2001);
     this.add.text(W / 2, H / 2 + 18, '[SPACE] continue', {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#dddddd',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(2001);
     const finish = () => this.finish(outcome);

@@ -41,6 +41,12 @@ export class BootScene extends Phaser.Scene {
     this.makeChest();
     this.makeFxTextures();
     this.registerAnimations();
+    // Force NEAREST filter on every texture we generated so pixel art stays
+    // crisp even though we turned pixelArt mode off (for text crispness).
+    for (const key in this.textures.list) {
+      const t = this.textures.list[key];
+      if (t && t.setFilter) t.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
     this.scene.start('Title');
   }
 

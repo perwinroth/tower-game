@@ -14,39 +14,41 @@
 
 export const MOVES = {
   // ---- STARTERS / COMMONS ----
+  // Descriptions kept short so they fit on the move card in 1–2 lines.
+  // The hover preview in BattleScene shows the full effect with damage math.
   wooden_strike: {
     name: 'Wooden Strike', rarity: 'common', usesPerFloor: 3,
-    desc: '3 damage. Reliable.',
+    desc: '3 dmg.',
     effect: (c) => { c.dealDamage(c.enemy, 3); },
   },
   lunge: {
     name: 'Lunge', rarity: 'common', usesPerFloor: 2,
-    desc: '5 damage. A committed forward strike.',
+    desc: '5 dmg.',
     effect: (c) => { c.dealDamage(c.enemy, 5); },
   },
   brace: {
     name: 'Brace', rarity: 'common', usesPerFloor: 2,
-    desc: 'Heal 3 HP. Steady your footing.',
+    desc: 'Heal 3 HP.',
     effect: (c) => { c.heal(c.knight, 3); },
   },
   cut: {
     name: 'Cut', rarity: 'common', usesPerFloor: 4,
-    desc: '2 damage + Bleed.',
+    desc: '2 dmg + Bleed.',
     effect: (c) => { c.dealDamage(c.enemy, 2); c.applyStatus(c.enemy, 'bleed'); },
   },
   bash: {
     name: 'Bash', rarity: 'common', usesPerFloor: 2,
-    desc: '3 damage + Stagger (target skips next turn).',
+    desc: '3 dmg + Stagger.',
     effect: (c) => { c.dealDamage(c.enemy, 3); c.applyStatus(c.enemy, 'stagger'); },
   },
   inspect: {
     name: 'Inspect', rarity: 'common', usesPerFloor: 3,
-    desc: 'Apply Shield-Broken. Sets up combos.',
+    desc: 'Apply Shield-Broken.',
     effect: (c) => { c.applyStatus(c.enemy, 'shieldBroken'); c.log('You spot a weakness.'); },
   },
   spit_fire: {
     name: 'Spit Fire', rarity: 'common', usesPerFloor: 2,
-    desc: '2 damage + Burn. A lit mouthful of mead.',
+    desc: '2 dmg + Burn.',
     effect: (c) => { c.dealDamage(c.enemy, 2); c.applyStatus(c.enemy, 'burn'); },
   },
   catch_breath: {
@@ -60,7 +62,7 @@ export const MOVES = {
   // dealDamage). See showStancePick descriptions for the per-stance effect.
   parry: {
     name: 'Parry', rarity: 'common', usesPerFloor: 2,
-    desc: 'Brace for the next attack. Effect changes with stance.',
+    desc: 'Block next hit (stance).',
     effect: (c) => {
       c.knight.parryPending = true;
       c.log('You raise your guard.');
@@ -70,7 +72,7 @@ export const MOVES = {
   // ---- UNCOMMONS (also drop in Stone Keep) ----
   riposte: {
     name: 'Riposte', rarity: 'uncommon', usesPerFloor: 2,
-    desc: 'In Defensive: 7 damage. Otherwise: nothing.',
+    desc: '7 dmg if Defensive.',
     effect: (c) => {
       if (c.knight.stance === 'defensive') {
         c.dealDamage(c.enemy, 7);
@@ -82,7 +84,7 @@ export const MOVES = {
   },
   battle_cry: {
     name: 'Battle Cry', rarity: 'uncommon', usesPerFloor: 2,
-    desc: 'Apply Bleed AND Stagger to the enemy. A defiant shout.',
+    desc: 'Bleed + Stagger.',
     effect: (c) => {
       c.applyStatus(c.enemy, 'bleed');
       c.applyStatus(c.enemy, 'stagger');
@@ -91,7 +93,7 @@ export const MOVES = {
   },
   heavy_swing: {
     name: 'Heavy Swing', rarity: 'uncommon', usesPerFloor: 1,
-    desc: '7 damage. Disabled in Defensive.',
+    desc: '7 dmg (not Defensive).',
     effect: (c) => {
       if (c.knight.stance === 'defensive') { c.log("You can't wind up while defending."); return; }
       c.dealDamage(c.enemy, 7);
@@ -99,7 +101,7 @@ export const MOVES = {
   },
   quick_step: {
     name: 'Quick Step', rarity: 'uncommon', usesPerFloor: 3,
-    desc: '1 damage. Next attack auto-crits if target is Staggered.',
+    desc: '1 dmg + crit setup.',
     effect: (c) => {
       c.dealDamage(c.enemy, 1);
       c.knight.nextCritIfStaggered = true;

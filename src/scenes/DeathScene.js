@@ -14,17 +14,17 @@ export class DeathScene extends Phaser.Scene {
 
     const meta = Game.state.meta;
     this.add.text(W / 2, H / 2 - 6, `coins banked: ${meta.coins}`, {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
 
     this.add.text(W / 2, H / 2 + 14, `deaths: ${meta.deaths}`, {
-      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#888888',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '16px', color: '#888888',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
 
     this.add.text(W / 2, H / 2 + 50, '[SPACE] return to title', {
-      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', resolution: 2, fontSize: '17px', color: '#ffd66a', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
 

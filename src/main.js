@@ -12,7 +12,13 @@ const config = {
   parent: 'game',
   width: 480,
   height: 320,
-  pixelArt: true,
+  // pixelArt: true nearest-neighbor-scales the entire canvas including text,
+  // which makes anti-aliased glyphs render smudgy. We disable it and rely on
+  // per-texture NEAREST filtering for sprites (set in BootScene) so pixel art
+  // stays crisp while text renders smoothly.
+  pixelArt: false,
+  antialias: true,
+  roundPixels: true,
   zoom: 2,
   backgroundColor: '#000',
   scene: [
