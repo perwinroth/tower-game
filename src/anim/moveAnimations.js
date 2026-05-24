@@ -156,6 +156,14 @@ export const MOVE_ANIMS = {
     await wait(ax.scene, 360);
   },
 
+  parry: async (ax) => {
+    await windup(ax.scene, ax.actor, ax.dir, 180);
+    shieldBubble(ax.scene, ax.actorPos.x, ax.actorPos.y - 4);
+    ringPulse(ax.scene, ax.actorPos.x, ax.actorPos.y - 6, 0xaaccff, 1.3, 380);
+    burst(ax.scene, ax.actorPos.x, ax.actorPos.y - 6, { count: 5, tint: 0xaaccff, speed: 50 });
+    await wait(ax.scene, 320);
+  },
+
   quick_step: async (ax) => {
     // Afterimage trail
     for (let i = 0; i < 3; i++) {

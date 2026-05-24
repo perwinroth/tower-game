@@ -7,7 +7,7 @@ import { MOVES } from '../data/moves.js';
 import { STATUSES, STANCES } from '../data/statuses.js';
 import { zoneForFloor, roomNameForFloor } from '../data/zones.js';
 import { getMoveAnim, getEnemyAnim } from '../anim/moveAnimations.js';
-import { damagePopup, statusPopup, screenFlash, wait } from '../anim/effects.js';
+import { damagePopup, statusPopup, screenFlash, wait, flash, ringPulse, shake } from '../anim/effects.js';
 
 export class BattleScene extends Phaser.Scene {
   constructor() { super('Battle'); }
@@ -84,11 +84,11 @@ export class BattleScene extends Phaser.Scene {
 
     // Names (row 1)
     this.add.text(14, 6, 'KNIGHT', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     });
     this.add.text(W - 14, 6, this.enemy.data.name.toUpperCase(), {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(1, 0);
 
@@ -96,25 +96,25 @@ export class BattleScene extends Phaser.Scene {
     this.knightHpBar = this.add.graphics();
     this.enemyHpBar = this.add.graphics();
     this.knightHpText = this.add.text(14, 44, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 2,
     });
     this.enemyHpText = this.add.text(W - 14, 44, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(1, 0);
 
     // Stance / status (row 4) — sits comfortably above divider
     this.stanceText = this.add.text(14, 60, '', {
-      fontFamily: 'monospace', fontSize: '10px',
+      fontFamily: 'VT323, monospace', fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     });
     this.knightStatusText = this.add.text(120, 60, '', {
-      fontFamily: 'monospace', fontSize: '10px',
+      fontFamily: 'VT323, monospace', fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     });
     this.enemyStatusText = this.add.text(W - 14, 60, '', {
-      fontFamily: 'monospace', fontSize: '10px',
+      fontFamily: 'VT323, monospace', fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(1, 0);
 
@@ -123,7 +123,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(W / 2, logY + logH / 2, W - 16, logH, 0x141014, 0.92)
       .setStrokeStyle(2, this.zone.palette.accent, 0.6);
     this.logText = this.add.text(20, logY + 6, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffffff',
       wordWrap: { width: W - 48 }, lineSpacing: 3,
     });
 
@@ -134,7 +134,7 @@ export class BattleScene extends Phaser.Scene {
     this.statusBarBg = this.add.rectangle(W / 2, sbY + sbH / 2, W - 16, sbH, 0x141014, 0.92)
       .setStrokeStyle(2, 0x55ff88);
     this.statusBarText = this.add.text(W / 2, sbY + sbH / 2, '', {
-      fontFamily: 'monospace', fontSize: '13px', color: '#cccccc', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '18px', color: '#cccccc', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5);
     this.statusBarText.setText('— preparing —');
@@ -154,19 +154,19 @@ export class BattleScene extends Phaser.Scene {
       // Key badge — dark square top-left corner, holds the 1/2/3/4 hint
       this.add.rectangle(x + 12, slotsY + 11, 18, 16, 0x0a0810).setStrokeStyle(1, 0x55443a);
       const key = this.add.text(x + 12, slotsY + 11, String(i + 1), {
-        fontFamily: 'monospace', fontSize: '11px', color: '#ffd66a', fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffd66a', fontStyle: 'bold',
       }).setOrigin(0.5);
       // Name starts BELOW the badge so they can't visually overlap
       const name = this.add.text(x + slotW / 2, slotsY + 24, '', {
-        fontFamily: 'monospace', fontSize: '12px', color: '#ffffff',
+        fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
         align: 'center', wordWrap: { width: slotW - 12 }, fontStyle: 'bold',
       }).setOrigin(0.5, 0);
       const desc = this.add.text(x + slotW / 2, slotsY + 46, '', {
-        fontFamily: 'monospace', fontSize: '9px', color: '#cccccc',
+        fontFamily: 'VT323, monospace', fontSize: '14px', color: '#cccccc',
         align: 'center', wordWrap: { width: slotW - 12 }, lineSpacing: 2,
       }).setOrigin(0.5, 0);
       const uses = this.add.text(x + slotW / 2, slotsY + slotH - 14, '', {
-        fontFamily: 'monospace', fontSize: '11px', color: '#ffd66a',
+        fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffd66a',
         align: 'center', fontStyle: 'bold',
       }).setOrigin(0.5, 0);
       bg.setInteractive({ useHandCursor: true });
@@ -191,11 +191,11 @@ export class BattleScene extends Phaser.Scene {
     ui.push(overlay);
 
     const title = this.add.text(W / 2, 16, 'CHOOSE YOUR STANCE', {
-      fontFamily: 'monospace', fontSize: '18px', color: '#ffffff', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '18px', color: '#ffffff', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(3001);
     const enemyInfo = this.add.text(W / 2, 40, `Facing: ${this.enemy.data.name}  (HP ${this.enemy.maxHp})`, {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(3001);
     ui.push(title, enemyInfo);
@@ -221,11 +221,11 @@ export class BattleScene extends Phaser.Scene {
       const bg = this.add.rectangle(x + cardW / 2, y + cardH / 2, cardW, cardH, 0x141014)
         .setStrokeStyle(3, s.color).setDepth(3001);
       const name = this.add.text(x + cardW / 2, y + 6, s.name, {
-        fontFamily: 'monospace', fontSize: '15px', color: this.toHex(s.color), fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', fontSize: '15px', color: this.toHex(s.color), fontStyle: 'bold',
         stroke: '#000000', strokeThickness: 3,
       }).setOrigin(0.5, 0).setDepth(3002);
       const desc = this.add.text(x + cardW / 2, y + 30, s.desc, {
-        fontFamily: 'monospace', fontSize: '9px', color: '#dddddd',
+        fontFamily: 'VT323, monospace', fontSize: '14px', color: '#dddddd',
         align: 'center', wordWrap: { width: cardW - 16 }, lineSpacing: 2,
       }).setOrigin(0.5, 0).setDepth(3002);
       bg.setInteractive({ useHandCursor: true });
@@ -241,21 +241,23 @@ export class BattleScene extends Phaser.Scene {
     });
 
     const footer = this.add.text(W / 2, H - 18, 'click a stance — it locks for this fight', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#aaaaaa',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#aaaaaa',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(3001);
     ui.push(footer);
   }
 
-  // Sets the status bar to the current "whose turn" indicator.
+  // Sets the status bar to the turn indicator + the enemy's next intent so
+  // the player can plan around the upcoming attack.
   updateTurnIndicator() {
     if (!this.statusBarText) return;
     this.hoverPreview = false;
     if (this.awaitingInput) {
-      this.statusBarText.setText('★ YOUR TURN ★').setColor('#55ff88');
+      const intent = this.nextEnemyAction ? `  ·  next: ${this.formatIntent(this.nextEnemyAction)}` : '';
+      this.statusBarText.setText(`★ YOUR TURN${intent}`).setColor('#55ff88');
       this.statusBarBg.setStrokeStyle(2, 0x55ff88);
     } else {
-      this.statusBarText.setText('— ENEMY TURN —').setColor('#ff7777');
+      this.statusBarText.setText('— ENEMY ACTING —').setColor('#ff7777');
       this.statusBarBg.setStrokeStyle(2, 0xff7777);
     }
   }
@@ -309,7 +311,15 @@ export class BattleScene extends Phaser.Scene {
       case 'battle_cry':    return `${move.name} → applies Bleed + Stagger`;
       case 'heavy_swing':   return `${move.name} → ${d(7)} damage (heavy)`;
       case 'quick_step':    return `${move.name} → ${d(1)} damage · primes crit`;
-      default:              return move.name;
+      case 'parry': {
+        switch (stance) {
+          case 'defensive':  return `${move.name} → block 50% of next hit`;
+          case 'aggressive': return `${move.name} → take full + counter 50%`;
+          case 'inspired':   return `${move.name} → block 30% + Stagger enemy`;
+          default:           return `${move.name} → block 30%, redirect 30%`;
+        }
+      }
+      default: return move.name;
     }
   }
 
@@ -373,8 +383,8 @@ export class BattleScene extends Phaser.Scene {
 
     // 2. FLOOR N slams in from off-screen left
     const floorBig = this.add.text(-W, H / 2 - 30, `FLOOR ${floor}`, {
-      fontFamily: 'monospace', fontSize: '36px', color: '#ffd66a',
-      stroke: '#000000', strokeThickness: 5, fontStyle: 'bold',
+      fontFamily: '"Press Start 2P", monospace', fontSize: '24px', color: '#ffd66a',
+      stroke: '#000000', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(2002).setScale(1.4);
     allObjects.push(floorBig);
     this.tweens.add({
@@ -384,7 +394,7 @@ export class BattleScene extends Phaser.Scene {
 
     // 3. Room name + zone tag slide in from the right
     const roomText = this.add.text(W * 2, H / 2 + 6, room, {
-      fontFamily: 'monospace', fontSize: '14px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', fontSize: '19px', color: '#dddddd',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(2002);
     allObjects.push(roomText);
@@ -392,7 +402,7 @@ export class BattleScene extends Phaser.Scene {
       targets: roomText, x: W / 2, duration: 220, delay: 280, ease: 'Cubic.easeOut',
     });
     const zoneTag = this.add.text(W * 2, H / 2 + 24, zoneName.toUpperCase(), {
-      fontFamily: 'monospace', fontSize: '10px', color: this.toHex(accent),
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: this.toHex(accent),
       stroke: '#000000', strokeThickness: 2, fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(2002);
     allObjects.push(zoneTag);
@@ -419,8 +429,8 @@ export class BattleScene extends Phaser.Scene {
       this.tweens.add({ targets: flash, alpha: 0.6, duration: 50, yoyo: true });
 
       const fight = this.add.text(W / 2, H / 2, 'FIGHT!', {
-        fontFamily: 'monospace', fontSize: '52px', color: '#ff3344',
-        stroke: '#000000', strokeThickness: 6, fontStyle: 'bold',
+        fontFamily: '"Press Start 2P", monospace', fontSize: '36px', color: '#ff3344',
+        stroke: '#000000', strokeThickness: 6,
       }).setOrigin(0.5).setDepth(2005).setScale(0.3).setAlpha(0);
       allObjects.push(fight);
       this.tweens.add({ targets: fight, scale: 1, alpha: 1, duration: 160, ease: 'Back.easeOut' });
@@ -499,8 +509,35 @@ export class BattleScene extends Phaser.Scene {
 
   promptKnight() {
     this.appendLog('Your turn.');
+    this.rollNextEnemyAction();
     this.awaitingInput = true;
     this.updateTurnIndicator();
+  }
+
+  // Pre-roll the enemy's next action so the player can see it BEFORE deciding.
+  // Random elements (e.g. rat Bleed proc) are locked at roll time. Stagger is
+  // accounted for by tickStatuses at enemy turn start — when staggered they
+  // won't actually act, so we display 'Staggered' instead.
+  rollNextEnemyAction() {
+    if (this.enemy.hp <= 0) { this.nextEnemyAction = null; return; }
+    // If currently Staggered (value > 1, since a tick decrements it next turn)
+    if ((this.enemy.statuses.stagger || 0) > 1) {
+      this.nextEnemyAction = { name: 'Staggered', damage: 0, status: null, log: 'will skip next turn.' };
+      return;
+    }
+    this.nextEnemyAction = this.enemy.data.ai({ rng: Math.random, turn: this.turn });
+  }
+
+  formatIntent(action) {
+    if (!action) return '';
+    const parts = [];
+    if (action.damage > 0) parts.push(`${action.damage} dmg`);
+    if (action.status) {
+      const statusName = STATUSES[action.status]?.name || action.status;
+      parts.push(`+${statusName}`);
+    }
+    const suffix = parts.length ? ` (${parts.join(', ')})` : '';
+    return `${action.name}${suffix}`;
   }
 
   async tryUseSlot(i) {
@@ -600,6 +637,44 @@ export class BattleScene extends Phaser.Scene {
     }
     dmg = Math.max(0, Math.round(dmg));
 
+    // Parry resolution — Parry sets parryPending. On the next incoming hit
+    // the knight's current stance decides the reaction:
+    //   Defensive  → block 50%
+    //   Neutral    → block 30%, redirect that 30% to enemy
+    //   Aggressive → take full, counter for 50%
+    //   Inspired   → block 30%, apply Stagger to enemy
+    if (target === this.knight && this.knight.parryPending) {
+      this.knight.parryPending = false;
+      const stance = this.knight.stance || 'none';
+      const incoming = dmg;
+      let counter = 0;
+      let tag = '';
+      if (stance === 'defensive') {
+        dmg = Math.round(incoming * 0.5);
+        tag = 'BLOCKED';
+      } else if (stance === 'aggressive') {
+        counter = Math.round(incoming * 0.5);
+        tag = 'COUNTER';
+      } else if (stance === 'inspired') {
+        dmg = Math.round(incoming * 0.7);
+        this.applyStatus(this.enemy, 'stagger');
+        tag = 'PARRY → STAGGER';
+      } else {
+        // Neutral
+        dmg = Math.round(incoming * 0.7);
+        counter = incoming - dmg;
+        tag = 'REDIRECTED';
+      }
+      this.appendLog(`Parry ${tag}!`);
+      flash(this, this.knightSprite, 0xaaccff, 90);
+      ringPulse(this, this.knightPos.x, this.knightPos.y - 8, 0xaaccff, 1.2, 320);
+      if (counter > 0) {
+        this.enemy.hp = Math.max(0, this.enemy.hp - counter);
+        damagePopup(this, this.enemyPos.x, this.enemyPos.y - 12, `-${counter}`, '#aaccff');
+        shake(this, this.enemySprite, 4, 150);
+      }
+    }
+
     // Phoenix Feather check — fatal hit on knight is reduced to leave 1 HP,
     // consuming a charge for this fight.
     if (target === this.knight && dmg >= target.hp && this.phoenixLeft > 0) {
@@ -647,7 +722,10 @@ export class BattleScene extends Phaser.Scene {
       return this.endEnemyTurn();
     }
 
-    const action = this.enemy.data.ai({ rng: Math.random, turn: this.turn });
+    // Use the pre-rolled action (shown to the player as intent) so they see
+    // what they planned around. Fall back to fresh roll if missing.
+    const action = this.nextEnemyAction || this.enemy.data.ai({ rng: Math.random, turn: this.turn });
+    this.nextEnemyAction = null;
     this.appendLog(action.log || `${this.enemy.data.name} attacks.`);
 
     this.enemySprite.anims.stop();
@@ -703,11 +781,11 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.5).setDepth(2000);
     const msg = outcome === 'win' ? 'VICTORY' : 'You fall.';
     this.add.text(W / 2, H / 2 - 14, msg, {
-      fontFamily: 'monospace', fontSize: '28px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: '"Press Start 2P", monospace', fontSize: '22px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 4,
     }).setOrigin(0.5).setDepth(2001);
     this.add.text(W / 2, H / 2 + 18, '[SPACE] continue', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#dddddd',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setDepth(2001);
     const finish = () => this.finish(outcome);

@@ -15,17 +15,17 @@
 export const MOVES = {
   // ---- STARTERS / COMMONS ----
   wooden_strike: {
-    name: 'Wooden Strike', rarity: 'common', usesPerFloor: 5,
+    name: 'Wooden Strike', rarity: 'common', usesPerFloor: 3,
     desc: '3 damage. Reliable.',
     effect: (c) => { c.dealDamage(c.enemy, 3); },
   },
   lunge: {
-    name: 'Lunge', rarity: 'common', usesPerFloor: 3,
+    name: 'Lunge', rarity: 'common', usesPerFloor: 2,
     desc: '5 damage. A committed forward strike.',
     effect: (c) => { c.dealDamage(c.enemy, 5); },
   },
   brace: {
-    name: 'Brace', rarity: 'common', usesPerFloor: 3,
+    name: 'Brace', rarity: 'common', usesPerFloor: 2,
     desc: 'Heal 3 HP. Steady your footing.',
     effect: (c) => { c.heal(c.knight, 3); },
   },
@@ -50,9 +50,21 @@ export const MOVES = {
     effect: (c) => { c.dealDamage(c.enemy, 2); c.applyStatus(c.enemy, 'burn'); },
   },
   catch_breath: {
-    name: 'Catch Breath', rarity: 'common', usesPerFloor: 2,
+    name: 'Catch Breath', rarity: 'common', usesPerFloor: 1,
     desc: 'Heal 4 HP.',
     effect: (c) => { c.heal(c.knight, 4); },
+  },
+
+  // Parry — sets a flag the engine consumes on the next enemy hit. The exact
+  // behavior depends on the knight's current stance (resolved in BattleScene
+  // dealDamage). See showStancePick descriptions for the per-stance effect.
+  parry: {
+    name: 'Parry', rarity: 'common', usesPerFloor: 2,
+    desc: 'Brace for the next attack. Effect changes with stance.',
+    effect: (c) => {
+      c.knight.parryPending = true;
+      c.log('You raise your guard.');
+    },
   },
 
   // ---- UNCOMMONS (also drop in Stone Keep) ----

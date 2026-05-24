@@ -21,35 +21,35 @@ export class MerchantScene extends Phaser.Scene {
     this.add.image(56, 110, 'merchant').setScale(2.5);
 
     this.add.text(W / 2, 14, 'THE WANDERING MERCHANT', {
-      fontFamily: 'monospace', fontSize: '14px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', fontSize: '19px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(0.5);
     this.add.text(W / 2, 34, '"Coin. Move. Honest trade."', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#aaaaaa',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#aaaaaa',
     }).setOrigin(0.5);
 
     this.coinsLabel = this.add.text(W / 2, 56, '', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
     this.refreshCoins();
 
     this.unlockedLabel = this.add.text(W / 2, 78, '', {
-      fontFamily: 'monospace', fontSize: '10px',
+      fontFamily: 'VT323, monospace', fontSize: '15px',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
     this.poolLabel = this.add.text(W / 2, 94, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#cccccc',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#cccccc',
     }).setOrigin(0.5);
     this.refreshStatus();
 
     this.buyBtn = this.add.rectangle(W / 2, 156, 400, 64, 0x1f1820).setStrokeStyle(3, 0xffd66a);
     this.buyText = this.add.text(W / 2, 142, `BUY A DRAW`, {
-      fontFamily: 'monospace', fontSize: '18px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '18px', color: '#ffd66a', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5);
     this.buyCost = this.add.text(W / 2, 168, `${DRAW_PRICE} coin · random move from any unlocked rarity`, {
-      fontFamily: 'monospace', fontSize: '10px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#dddddd',
       align: 'center', wordWrap: { width: 380 },
     }).setOrigin(0.5);
     this.buyBtn.setInteractive({ useHandCursor: true });
@@ -60,7 +60,7 @@ export class MerchantScene extends Phaser.Scene {
     this.input.keyboard.once('keydown-B', () => this.buyDraw());
 
     this.add.text(W / 2, H - 16, '[ESC] leave', {
-      fontFamily: 'monospace', fontSize: '11px', color: '#cccccc',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#cccccc',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
     this.input.keyboard.once('keydown-ESC', () => this.scene.start('Title'));
@@ -119,24 +119,24 @@ export class MerchantScene extends Phaser.Scene {
     const card = this.add.rectangle(cx, cy, cardW, cardH, 0x141014)
       .setStrokeStyle(3, color).setDepth(901).setScale(0.3).setAlpha(0);
     const banner = this.add.text(cx, cy - cardH / 2 - 14, 'NEW MOVE UNLOCKED', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(902).setAlpha(0);
     const name = this.add.text(cx, cy - cardH / 2 + 16, move.name, {
-      fontFamily: 'monospace', fontSize: '20px', color: '#ffffff', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '20px', color: '#ffffff', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
       align: 'center', wordWrap: { width: cardW - 20 },
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
     const rarity = this.add.text(cx, cy - cardH / 2 + 52, move.rarity.toUpperCase(), {
-      fontFamily: 'monospace', fontSize: '12px', color: this.toHex(color), fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: this.toHex(color), fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
     const desc = this.add.text(cx, cy - cardH / 2 + 78, move.desc, {
-      fontFamily: 'monospace', fontSize: '12px', color: '#dddddd', align: 'center',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#dddddd', align: 'center',
       wordWrap: { width: cardW - 20 }, lineSpacing: 3,
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
     const foot = this.add.text(cx, cy + cardH / 2 + 16, 'added to your pool · click anywhere', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(902).setAlpha(0);
 
@@ -165,7 +165,7 @@ export class MerchantScene extends Phaser.Scene {
   flashMessage(text, color = '#ffffff') {
     const W = this.scale.width;
     const t = this.add.text(W / 2, 200, text, {
-      fontFamily: 'monospace', fontSize: '11px', color,
+      fontFamily: 'VT323, monospace', fontSize: '16px', color,
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
     this.tweens.add({ targets: t, alpha: 0, y: 192, duration: 1200, delay: 500, onComplete: () => t.destroy() });

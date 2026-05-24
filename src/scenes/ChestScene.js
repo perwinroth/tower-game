@@ -33,11 +33,11 @@ export class ChestScene extends Phaser.Scene {
     this.add.rectangle(W / 2, H / 2, W, H, 0, 0.45);
 
     this.add.text(W / 2, 16, 'A chest.', {
-      fontFamily: 'monospace', fontSize: '16px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffd66a',
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(0.5);
     this.add.text(W / 2, 38, 'space / click to open', {
-      fontFamily: 'monospace', fontSize: '11px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#dddddd',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
 
@@ -109,14 +109,14 @@ export class ChestScene extends Phaser.Scene {
 
     if (this.offers.length === 0) {
       this.add.text(W / 2, H / 2 - 10, 'The chest is empty.', {
-        fontFamily: 'monospace', fontSize: '16px', color: '#cccccc',
+        fontFamily: 'VT323, monospace', fontSize: '16px', color: '#cccccc',
         stroke: '#000000', strokeThickness: 3,
       }).setOrigin(0.5).setDepth(902);
       this.add.text(W / 2, H / 2 + 14, 'You have everything available right now.', {
-        fontFamily: 'monospace', fontSize: '10px', color: '#999999',
+        fontFamily: 'VT323, monospace', fontSize: '15px', color: '#999999',
       }).setOrigin(0.5).setDepth(902);
       this.add.text(W / 2, H - 30, '[S] continue', {
-        fontFamily: 'monospace', fontSize: '12px', color: '#ffd66a', fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffd66a', fontStyle: 'bold',
       }).setOrigin(0.5).setDepth(902);
       this.input.keyboard.once('keydown-S', () => this.skip());
       this.input.keyboard.once('keydown-SPACE', () => this.skip());
@@ -137,11 +137,11 @@ export class ChestScene extends Phaser.Scene {
 
     const promptY = H - 22;
     this.add.text(W / 2 - 90, promptY, '[1/2] PICK', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#55ff88', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#55ff88', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(902);
     const skipBtn = this.add.text(W / 2 + 90, promptY, '[S] SKIP', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ff7777', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ff7777', fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(902);
     skipBtn.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.skip());
@@ -170,23 +170,23 @@ export class ChestScene extends Phaser.Scene {
       .setStrokeStyle(3, color).setDepth(901).setScale(0.4).setAlpha(0);
 
     const kindTag = this.add.text(cx, cy - cardH / 2 + 8, isMove ? 'MOVE' : 'UPGRADE', {
-      fontFamily: 'monospace', fontSize: '9px', color: '#888888', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '14px', color: '#888888', fontStyle: 'bold',
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
 
     const name = this.add.text(cx, cy - cardH / 2 + 22, def.name, {
-      fontFamily: 'monospace', fontSize: '16px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ffffff',
       align: 'center', wordWrap: { width: cardW - 20 },
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
 
     const rarity = this.add.text(cx, cy - cardH / 2 + 54, offer.rarity.toUpperCase(), {
-      fontFamily: 'monospace', fontSize: '11px', color: this.toHex(color), fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: this.toHex(color), fontStyle: 'bold',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
 
     const descText = isMove ? def.desc : def.desc(offer.rarity);
     const desc = this.add.text(cx, cy - cardH / 2 + 76, descText, {
-      fontFamily: 'monospace', fontSize: '11px', color: '#dddddd',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#dddddd',
       align: 'center', wordWrap: { width: cardW - 20 }, lineSpacing: 3,
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
 
@@ -194,11 +194,11 @@ export class ChestScene extends Phaser.Scene {
     if (isMove) foot = `${def.usesPerFloor} uses / floor · unlocks F${this.floor}`;
     else foot = `owned ${Game.state.run.upgrades?.counts?.[offer.key] || 0}/${UPGRADES[offer.key].cap}`;
     const footT = this.add.text(cx, cy + cardH / 2 - 28, foot, {
-      fontFamily: 'monospace', fontSize: '10px', color: '#ffd66a',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#ffd66a',
     }).setOrigin(0.5, 0).setDepth(902).setAlpha(0);
 
     const keyHint = this.add.text(cx - cardW / 2 + 10, cy - cardH / 2 + 8, String(idx + 1), {
-      fontFamily: 'monospace', fontSize: '14px', color: '#ffd66a', fontStyle: 'bold',
+      fontFamily: 'VT323, monospace', fontSize: '19px', color: '#ffd66a', fontStyle: 'bold',
     }).setDepth(902).setAlpha(0);
 
     this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 280, ease: 'Back.easeOut', delay: idx * 80 });
@@ -248,11 +248,11 @@ export class ChestScene extends Phaser.Scene {
     this.replaceUi = [];
     const overlay = this.add.rectangle(W / 2, H / 2, W, H, 0, 0.55).setDepth(1000);
     const title = this.add.text(W / 2, 50, `Replace which slot with ${def.name}?`, {
-      fontFamily: 'monospace', fontSize: '14px', color: this.toHex(color),
+      fontFamily: 'VT323, monospace', fontSize: '19px', color: this.toHex(color),
       stroke: '#000000', strokeThickness: 3, fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(1001);
     const hint = this.add.text(W / 2, 70, 'click a slot · 1-4 keys · ESC to cancel', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#cccccc',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#cccccc',
     }).setOrigin(0.5).setDepth(1001);
     this.replaceUi.push(overlay, title, hint);
 
@@ -269,14 +269,14 @@ export class ChestScene extends Phaser.Scene {
       // Key badge in top-left corner so the number can't sit on top of the name
       const badge = this.add.rectangle(x + 14, sy + 14, 22, 18, 0x0a0810).setStrokeStyle(1, c).setDepth(1002);
       const num = this.add.text(x + 14, sy + 14, String(i + 1), {
-        fontFamily: 'monospace', fontSize: '13px', color: '#ffd66a', fontStyle: 'bold',
+        fontFamily: 'VT323, monospace', fontSize: '18px', color: '#ffd66a', fontStyle: 'bold',
       }).setOrigin(0.5).setDepth(1003);
       const nm = this.add.text(x + slotW / 2, sy + 30, m.name, {
-        fontFamily: 'monospace', fontSize: '12px', color: '#ffffff', align: 'center',
+        fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff', align: 'center',
         wordWrap: { width: slotW - 12 }, fontStyle: 'bold',
       }).setOrigin(0.5, 0).setDepth(1002);
       const ds = this.add.text(x + slotW / 2, sy + 56, m.desc, {
-        fontFamily: 'monospace', fontSize: '8px', color: '#cccccc', align: 'center',
+        fontFamily: 'VT323, monospace', fontSize: '13px', color: '#cccccc', align: 'center',
         wordWrap: { width: slotW - 12 }, lineSpacing: 1,
       }).setOrigin(0.5, 0).setDepth(1002);
       bg.setInteractive({ useHandCursor: true });
@@ -287,7 +287,7 @@ export class ChestScene extends Phaser.Scene {
     });
 
     const cancel = this.add.text(W / 2, H - 18, '[ESC] keep current loadout, skip this card', {
-      fontFamily: 'monospace', fontSize: '11px', color: '#ff7777',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#ff7777',
       stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(1001);
     cancel.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.cancelReplace());

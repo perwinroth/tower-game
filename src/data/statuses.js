@@ -11,7 +11,7 @@ export const STATUSES = {
   stagger: {
     name: 'Stagger', color: 0xeeaa22,
     tickDamage: 0,
-    duration: 1,        // carrier loses next turn
+    duration: 2,        // tick decrements to 1 → skip check fires → next tick clears
     skipsTurn: true,
     stacks: false,
   },

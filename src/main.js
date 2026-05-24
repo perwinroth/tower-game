@@ -27,4 +27,12 @@ const config = {
   ],
 };
 
-new Phaser.Game(config);
+// Wait for the custom pixel fonts to load before booting Phaser so the first
+// text render uses the right typeface (otherwise it flashes default monospace).
+function start() { new Phaser.Game(config); }
+if (document.fonts && document.fonts.ready) {
+  // 1500ms fallback so a slow CDN can't lock the player out forever.
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(start);
+} else {
+  start();
+}

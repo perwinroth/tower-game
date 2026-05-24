@@ -8,7 +8,7 @@ const SAVE_KEY = 'tower_of_endless_motivation_v2';
 
 // Starter moves are always equipped on a fresh run — they are NOT eligible for
 // the chest pool (the player already has them).
-const STARTER_MOVES = ['wooden_strike', 'lunge'];
+const STARTER_MOVES = ['wooden_strike', 'lunge', 'parry'];
 
 // Number of commons seeded into the chest pool at first launch.
 const STARTING_POOL_SIZE = 6;
@@ -36,11 +36,11 @@ function pickStartingMovePool() {
 function newRunState() {
   return {
     floor: 1,
-    knight: { hp: 20, maxHp: 20, stance: 'none' },
+    knight: { hp: 18, maxHp: 18, stance: 'none' },
     loadout: [
-      { moveKey: 'wooden_strike', minFloor: 1, usesLeft: 5 },
-      { moveKey: 'lunge', minFloor: 1, usesLeft: 3 },
-      null,
+      { moveKey: 'wooden_strike', minFloor: 1, usesLeft: 3 },
+      { moveKey: 'lunge', minFloor: 1, usesLeft: 2 },
+      { moveKey: 'parry', minFloor: 1, usesLeft: 2 },
       null,
     ],
     coinsThisRun: 0,

@@ -7,29 +7,31 @@ export class TitleScene extends Phaser.Scene {
     const { width, height } = this.scale;
     this.cameras.main.setBackgroundColor('#0a0810');
 
-    this.add.text(width / 2, 60, 'TOWER OF', {
-      fontFamily: 'monospace', fontSize: '18px', color: '#ffd66a',
+    this.add.text(width / 2, 50, 'TOWER OF', {
+      fontFamily: '"Press Start 2P", monospace', fontSize: '16px', color: '#ffd66a',
+      stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5);
-    this.add.text(width / 2, 82, 'ENDLESS MOTIVATION', {
-      fontFamily: 'monospace', fontSize: '18px', color: '#ffd66a',
+    this.add.text(width / 2, 78, 'ENDLESS MOTIVATION', {
+      fontFamily: '"Press Start 2P", monospace', fontSize: '16px', color: '#ffd66a',
+      stroke: '#000000', strokeThickness: 3,
     }).setOrigin(0.5);
 
     this.add.text(width / 2, 110, 'a knight climbs', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#aaaaaa',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#aaaaaa',
     }).setOrigin(0.5);
 
     this.add.image(width / 2, 160, 'knight').setScale(3);
 
     const meta = Game.state.meta;
     this.add.text(width / 2, 218, `coins: ${meta.coins}    pool: ${meta.movePool.length} moves`, {
-      fontFamily: 'monospace', fontSize: '11px', color: '#cccccc',
+      fontFamily: 'VT323, monospace', fontSize: '16px', color: '#cccccc',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5);
     this.add.text(width / 2, 234, `unlocked: ${meta.unlockedRarities.join(', ')}`, {
-      fontFamily: 'monospace', fontSize: '10px', color: '#aaaaaa',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#aaaaaa',
     }).setOrigin(0.5);
     this.add.text(width / 2, 248, `deaths: ${meta.deaths}   runs cleared: ${meta.runsCompleted}`, {
-      fontFamily: 'monospace', fontSize: '10px', color: '#777777',
+      fontFamily: 'VT323, monospace', fontSize: '15px', color: '#777777',
     }).setOrigin(0.5);
 
     this.makeButton(width / 2, 268, '[ENTER] start climb', () => this.startGame());
@@ -55,7 +57,7 @@ export class TitleScene extends Phaser.Scene {
 
   makeButton(x, y, text, onClick) {
     const t = this.add.text(x, y, text, {
-      fontFamily: 'monospace', fontSize: '12px', color: '#ffffff',
+      fontFamily: 'VT323, monospace', fontSize: '17px', color: '#ffffff',
       stroke: '#000000', strokeThickness: 2,
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     t.on('pointerover', () => t.setColor('#ffd66a'));

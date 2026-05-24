@@ -4,7 +4,7 @@
 export const ENEMIES = {
   grumbling_rat: {
     name: 'Grumbling Rat',
-    hp: 8, sprite: 'enemy_rat', color: 0x6a4a3a,
+    hp: 10, sprite: 'enemy_rat', color: 0x6a4a3a,
     flavor: ['"Hungry... so hungry."', '"You smell like dinner."', '"Mrrr."'],
     ai: ({ rng }) => ({
       name: 'Nibble', damage: 2,
@@ -14,7 +14,7 @@ export const ENEMIES = {
   },
   yawning_guard: {
     name: 'Yawning Guard',
-    hp: 14, sprite: 'enemy_guard', color: 0x8a8a6a,
+    hp: 17, sprite: 'enemy_guard', color: 0x8a8a6a,
     flavor: ['"...mmh? Oh."', '*yawns*', '"Could you keep it down?"'],
     ai: ({ rng }) => {
       if (rng() < 0.25) return { name: 'Yawn', damage: 0, log: 'The guard yawns. Nothing happens.' };
@@ -23,7 +23,7 @@ export const ENEMIES = {
   },
   practice_dummy: {
     name: 'Awakened Practice Dummy',
-    hp: 12, sprite: 'enemy_dummy', color: 0xc9a36a,
+    hp: 15, sprite: 'enemy_dummy', color: 0xc9a36a,
     flavor: ['"...years of this."', '"Every. Single. Knight."', 'It creaks ominously.'],
     immune: ['stagger'],
     ai: () => ({
@@ -33,7 +33,7 @@ export const ENEMIES = {
   },
   bellboy: {
     name: 'Bellboy of the Lower Stairs',
-    hp: 10, sprite: 'enemy_bellboy', color: 0xddaa44,
+    hp: 13, sprite: 'enemy_bellboy', color: 0xddaa44,
     flavor: ['"Visitor approaching!"', '*RING RING RING*', '"Attention all floors!"'],
     ai: ({ rng }) => {
       if (rng() < 0.5) return { name: 'Ring the Bell', damage: 2, status: 'stagger', log: 'The bell rings. You wince.' };
@@ -44,7 +44,7 @@ export const ENEMIES = {
   // Floor 4 boss
   captain: {
     name: 'Captain of Drowsy Guards',
-    hp: 22, sprite: 'enemy_captain', color: 0xb04030,
+    hp: 30, sprite: 'enemy_captain', color: 0xb04030,
     flavor: ['"Halt. Or don\'t. I\'m tired."', '"This used to mean something."', '"...one more."'],
     boss: true,
     ai: ({ rng, turn }) => {

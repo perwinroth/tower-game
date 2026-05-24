@@ -2,15 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Monster Quest</title>
+  <title>Tower of Endless Motivation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; padding: 0; background: #111; height: 100%; }
+    html, body { margin: 0; padding: 0; background: #111; height: 100%; font-family: 'VT323', monospace; }
     body { display: flex; align-items: center; justify-content: center; }
     #game { box-shadow: 0 0 24px #000; }
+    /* Force fonts to be loaded by referencing them in DOM */
+    .font-warm-up { position: absolute; visibility: hidden; pointer-events: none; }
+    .font-warm-up .a { font-family: 'VT323', monospace; }
+    .font-warm-up .b { font-family: 'Press Start 2P', monospace; }
   </style>
 </head>
 <body>
   <div id="game"></div>
+  <div class="font-warm-up" aria-hidden="true">
+    <span class="a">VT323</span><span class="b">Press Start 2P</span>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
   <script type="module" src="src/main.js"></script>
 </body>
